@@ -4,4 +4,4 @@ source 'https://rubygems.org'
 
 gemspec
 
-gem 'actionpack', '> 7.0'
+gem 'actionpack', '>= 7.2'
