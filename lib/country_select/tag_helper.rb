@@ -56,33 +56,64 @@ module CountrySelect
     end
 
     def country_options
-      codes = ISO3166::Country.codes
-
       if only_country_codes.present?
-        codes = only_country_codes & codes
+        codes = only_country_codes & ISO3166::Country.codes
         sort = @options.fetch(:sort_provided, ::CountrySelect::DEFAULTS[:sort_provided])
+        country_options_for(codes, sorted: sort)
+      elsif ::CountrySelect::FORMATS[format].equal?(::CountrySelect::DEFAULT_FORMAT)
+        allowed = if except_country_codes.present?
+                    (ISO3166::Country.codes - except_country_codes).each_with_object({}) { |c, h| h[c] = true }
+                  end
+        all_country_options(allowed: allowed)
       else
+        codes = ISO3166::Country.codes
         codes -= except_country_codes if except_country_codes.present?
-        sort = true
+        country_options_for(codes, sorted: true)
       end
-
-      country_options_for(codes, sorted: sort)
     end
 
     def country_options_for(country_codes, sorted: true)
       I18n.with_locale(locale) do
         country_list = country_codes.map { |code_or_name| get_formatted_country(code_or_name) }
-
-        country_list.sort_by! { |name, _|
-          transliterated_name = I18n.transliterate(name.to_s)
-          if transliterated_name.include?('?') # For languages that cannot be transliterated (e.g. languages with non-Latin scripts)
-            [name, name] # If transliteration fails, duplicate the original name to maintain a consistent two-element array structure.
-          else
-            [transliterated_name, name]
-          end
-        } if sorted
+        sort_country_list!(country_list) if sorted
         country_list
       end
+    end
+
+    def all_country_options(allowed: nil)
+      I18n.with_locale(locale) do
+        locales_snapshot = ISO3166.configuration.locales.dup
+        country_list = []
+
+        ISO3166::Country.all do |code, data|
+          next if allowed && !allowed.key?(code)
+
+          if !code.is_a?(String)
+            country_list << get_formatted_country(code)
+            locales_snapshot = ISO3166.configuration.locales.dup
+          else
+            if ISO3166.configuration.locales != locales_snapshot
+              ISO3166::Data.update_cache
+              locales_snapshot = ISO3166.configuration.locales.dup
+            end
+            country_list << format_country(ISO3166::Country.new(data))
+          end
+        end
+
+        sort_country_list!(country_list)
+        country_list
+      end
+    end
+
+    def sort_country_list!(country_list)
+      country_list.sort_by! { |name, _|
+        transliterated_name = I18n.transliterate(name.to_s)
+        if transliterated_name.include?('?') # For languages that cannot be transliterated (e.g. languages with non-Latin scripts)
+          [name, name] # If transliteration fails, duplicate the original name to maintain a consistent two-element array structure.
+        else
+          [transliterated_name, name]
+        end
+      }
     end
 
     def options_for_select_with_priority_countries(country_options, tags_options)
@@ -91,8 +122,9 @@ module CountrySelect
 
       option_tags = priority_options_for_select(priority_countries_options, tags_options)
 
+      priority_country_codes = priority_countries_options.map(&:second)
       tags_options[:selected] = Array(tags_options[:selected]).delete_if do |selected|
-        priority_countries_options.map(&:second).include?(selected)
+        priority_country_codes.include?(selected)
       end
 
       option_tags += "\n".html_safe + options_for_select(country_options, tags_options)
@@ -110,6 +142,10 @@ module CountrySelect
 
       raise(CountryNotFoundError, "Could not find Country with string '#{code_or_name}'") unless country.present?
 
+      format_country(country)
+    end
+
+    def format_country(country)
       code = country.alpha2
       formatted_country = ::CountrySelect::FORMATS[format].call(country)
 
