@@ -90,6 +90,9 @@ threshold = 15
 name = "default"
 default = true
 
+[[exclude]]
+plugins = ["reek"]
+file_patterns = ["spec/**"]
 
 [[plugin]]
 name = "actionlint"
