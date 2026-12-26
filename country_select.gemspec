@@ -7,8 +7,8 @@ Gem::Specification.new do |s|
   s.name        = 'country_select'
   s.version     = CountrySelect::VERSION
   s.licenses    = ['MIT']
-  s.authors     = ['Stefan Penner']
-  s.email       = ['stefan.penner@gmail.com']
+  s.authors     = ['Stefan Penner', 'Pedro Moreira']
+  s.email       = ['stefan.penner@gmail.com', 'pedro@codecreations.tech']
   s.homepage    = 'https://github.com/countries/country_select'
   s.summary     = 'Country Select Plugin'
   s.description = 'Provides a simple helper to get an HTML select list of countries. \
