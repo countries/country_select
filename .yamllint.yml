@@ -1,0 +1,14 @@
+---
+extends: default
+
+rules:
+  comments:
+    min-spaces-from-content: 1
+  document-start: disable
+  indentation:
+    indent-sequences: whatever
+  line-length:
+    max: 120
+  truthy:
+    # GitHub Actions uses `on` as a key
+    check-keys: false
