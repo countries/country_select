@@ -333,4 +333,36 @@ describe 'CountrySelect' do
       expect(t.scan(Regexp.new(Regexp.escape(tag))).size).to eq 1
     end
   end
+
+  it 'excludes custom registered countries by normalized registry key' do
+    ISO3166::Data.register(alpha2: 'zz', iso_short_name: 'Zedland', translations: { 'en' => 'Zedland' })
+
+    expect(builder.country_select(:country_code)).to include('Zedland')
+    expect(builder.country_select(:country_code, except: ['ZZ'])).to_not include('Zedland')
+  ensure
+    ISO3166::Data.unregister('ZZ')
+  end
+
+  it 'loads lazy translations on cold cache when a formatter triggers locale loading' do
+    original_available_locales = I18n.available_locales
+    original_locale = I18n.locale
+    I18n.available_locales = [:fr]
+    I18n.locale = :fr
+    ISO3166.reset
+
+    CountrySelect::FORMATS[:common_name_only] = lambda(&:common_name)
+    t = builder.country_select(:country_code, format: :common_name_only)
+    expect(t).to include(options_for_select([['United States', 'US']]))
+
+    ISO3166.reset
+    CountrySelect::FORMATS[:local_name_only] = lambda(&:local_name)
+    t_local = builder.country_select(:country_code, format: :local_name_only)
+    expect(t_local).to include(options_for_select([%w[Deutschland DE]]))
+  ensure
+    CountrySelect::FORMATS.delete(:common_name_only)
+    CountrySelect::FORMATS.delete(:local_name_only)
+    I18n.available_locales = original_available_locales
+    I18n.locale = original_locale
+    ISO3166.reset
+  end
 end
