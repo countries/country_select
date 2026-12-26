@@ -149,4 +149,4 @@ DEPENDENCIES
   simplecov (~> 0.22)
 
 BUNDLED WITH
-  4.0.3
+  4.1.0
