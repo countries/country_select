@@ -1,4 +1,4 @@
-## Unreleased
+## 12.0.0 2026-12-26
 
 * Drop support for Rails 7.1 (EOL). Test matrix is now actionpack 7.2/8.0/8.1. (@pmor)
 * Drop support for Ruby 3.2 (EOL). Minimum Ruby is now 3.3. (@pmor)
