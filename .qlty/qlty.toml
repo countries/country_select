@@ -98,9 +98,6 @@ file_patterns = ["spec/**"]
 name = "actionlint"
 
 [[plugin]]
-name = "brakeman"
-
-[[plugin]]
 name = "checkov"
 
 [[plugin]]
