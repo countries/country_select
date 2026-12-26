@@ -31,4 +31,3 @@ Style/MutableConstant:
 Style/MethodCallWithoutArgsParentheses:
   Exclude:
     - 'lib/country_select/tag_helper.rb'
-

@@ -36,5 +36,5 @@ jobs:
 
     - uses: qltysh/qlty-action/coverage@56bee2d751c94b7bd8de22f64c9b5f398048e13f # v2.8.1
       with:
-          token: ${{ secrets.QLTY_TOKEN }}
-          files: coverage/.resultset.json
+        token: ${{ secrets.QLTY_TOKEN }}
+        files: coverage/.resultset.json
