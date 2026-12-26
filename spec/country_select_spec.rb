@@ -174,6 +174,38 @@ describe 'CountrySelect' do
     end
   end
 
+  describe 'when selected options is an array containing a priority country' do
+    it 'does not modify the array passed as `selected`' do
+      selected = %w[UY US]
+      builder.country_select(:country_code, { priority_countries: %w[US], selected: selected }, multiple: true)
+      expect(selected).to eq(%w[UY US])
+    end
+
+    it 'does not modify the array held by the model' do
+      walrus.country_code = %w[UY US]
+      builder.country_select(:country_code, { priority_countries: %w[US] }, multiple: true)
+      expect(walrus.country_code).to eq(%w[UY US])
+    end
+
+    it 'accepts a frozen array' do
+      t = builder.country_select(:country_code,
+                                 { priority_countries: %w[US], selected: %w[UY US].freeze },
+                                 multiple: true)
+      expect(t.scan('selected="selected"').length).to be(2)
+    end
+  end
+
+  it 'rejects a hash as a priority country' do
+    country_data = {
+      'alpha2' => 'US',
+      'translations' => { 'en' => ['United States', 'US', { 'onmouseover' => 'alert(1)' }] }
+    }
+
+    expect {
+      builder.country_select(:country_code, priority_countries: [country_data])
+    }.to raise_error(CountrySelect::CountryNotFoundError)
+  end
+
   it 'displays only the chosen countries' do
     options = [%w[Denmark DK], %w[Germany DE]]
     tag = builder.select(:country_code, options)

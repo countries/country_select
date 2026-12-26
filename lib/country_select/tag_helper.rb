@@ -91,8 +91,10 @@ module CountrySelect
 
       option_tags = priority_options_for_select(priority_countries_options, tags_options)
 
-      tags_options[:selected] = Array(tags_options[:selected]).delete_if do |selected|
-        priority_countries_options.map(&:second).include?(selected)
+      # Don't mutate the array, it may belong to the caller or to the model
+      priority_values = priority_countries_options.map(&:second)
+      tags_options[:selected] = Array(tags_options[:selected]).reject do |selected|
+        priority_values.include?(selected)
       end
 
       option_tags += "\n".html_safe + options_for_select(country_options, tags_options)
@@ -105,8 +107,12 @@ module CountrySelect
     end
 
     def get_formatted_country(code_or_name)
-      country = ISO3166::Country.new(code_or_name) ||
-                ISO3166::Country.find_country_by_any_name(code_or_name)
+      # ISO3166::Country.new accepts a Hash as raw country data, which would let
+      # unvalidated input set arbitrary HTML attributes on the option tag
+      unless code_or_name.is_a?(Hash)
+        country = ISO3166::Country.new(code_or_name) ||
+                  ISO3166::Country.find_country_by_any_name(code_or_name)
+      end
 
       raise(CountryNotFoundError, "Could not find Country with string '#{code_or_name}'") unless country.present?
 
