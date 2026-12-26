@@ -2,9 +2,6 @@ name: Tests
 
 on:
   pull_request:
-    paths-ignore:
-      - 'README.md'
-      - 'CHANGELOG.md'
   push:
     paths-ignore:
       - 'README.md'
