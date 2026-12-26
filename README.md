@@ -204,6 +204,13 @@ An example Rails application demonstrating the different options is
 available at [countries/country_select_demo](https://github.com/countries/country_select_demo) and deployed to [country-select-demo.onrender.com](https://country-select-demo.onrender.com).
 The relevant view files live [here](https://github.com/countries/country_select_demo/tree/master/app/views/demo).
 
+## Versioning
+
+This gem follows [Semantic Versioning](https://semver.org). Dropping support
+for end-of-life Ruby or Rails versions is not considered a breaking change, and
+happens in minor releases. Dropping support for a major version of the
+`countries` gem happens in major releases.
+
 ## Contributing
 
 ### Tests

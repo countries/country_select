@@ -6,7 +6,7 @@
 * Drop support for Rails 7.1 (EOL). Test matrix is now actionpack 7.2/8.0/8.1. (@pmor)
 * Drop support for Ruby 3.2 (EOL). Minimum Ruby is now 3.3. (@pmor)
 * Require countries gem `~> 8.0`, dropping support for countries 6.x and 7.x. (@pmor)
-* From this release onward, dropping Rails or Ruby versions will be a **minor** release unless a breaking change *in this gem* requires a major bump.
+* After this release, dropping support for end-of-life Ruby or Rails versions will happen in **minor** releases. Dropping a major version of the countries gem will still be a **major** release. See [Versioning](README.md#versioning). (@pmor)
 
 ## 11.0.0 2025-05-31
 
