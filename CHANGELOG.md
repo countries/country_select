@@ -1,12 +1,15 @@
 ## Unreleased
 
-* fix: Raise `CountryNotFoundError` when a `priority_countries` entry is a Hash, which could set arbitrary HTML attributes on the option tag
-* fix: Don't modify the `selected` array, or the model's array attribute, when `priority_countries` is used
-* fix: Stop rendering `FormBuilder` options, such as `skip_default_ids`, as HTML attributes by @andycroll in https://github.com/countries/country_select/pull/239
 * Drop support for Rails 7.1 (EOL). Test matrix is now actionpack 7.2/8.0/8.1. (@pmor)
 * Drop support for Ruby 3.2 (EOL). Minimum Ruby is now 3.3. (@pmor)
 * Require countries gem `~> 8.0`, dropping support for countries 6.x and 7.x. (@pmor)
 * After this release, dropping support for end-of-life Ruby or Rails versions will happen in **minor** releases. Dropping a major version of the countries gem will still be a **major** release. See [Versioning](README.md#versioning). (@pmor)
+
+## 11.0.1 2026-12-26
+
+* fix: Raise `CountryNotFoundError` when a `priority_countries` entry is a Hash, which could set arbitrary HTML attributes on the option tag
+* fix: Don't modify the `selected` array, or the model's array attribute, when `priority_countries` is used
+* fix: Stop rendering `FormBuilder` options, such as `skip_default_ids`, as HTML attributes by @andycroll in https://github.com/countries/country_select/pull/239
 
 ## 11.0.0 2025-05-31
 
