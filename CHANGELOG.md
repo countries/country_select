@@ -1,4 +1,4 @@
-## Unreleased
+## 11.0.1 2026-12-26
 
 * fix: Raise `CountryNotFoundError` when a `priority_countries` entry is a Hash, which could set arbitrary HTML attributes on the option tag
 * fix: Don't modify the `selected` array, or the model's array attribute, when `priority_countries` is used
