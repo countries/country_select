@@ -2,6 +2,7 @@
 
 * fix: Raise `CountryNotFoundError` when a `priority_countries` entry is a Hash, which could set arbitrary HTML attributes on the option tag
 * fix: Don't modify the `selected` array, or the model's array attribute, when `priority_countries` is used
+* fix: Stop rendering `FormBuilder` options, such as `skip_default_ids`, as HTML attributes by @andycroll in https://github.com/countries/country_select/pull/239
 
 ## 11.0.0 2025-05-31
 
