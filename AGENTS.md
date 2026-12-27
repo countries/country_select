@@ -53,7 +53,7 @@ The `FORMATS` and `DEFAULTS` constants are intentionally mutable (whitelisted in
 ## Conventions
 
 - `country_code` (alpha2, e.g. `"US"`) is the canonical stored value; localized names are display-only and may change, so never persist them.
-- All files use `# frozen_string_literal: true`.
+- All Ruby files use `# frozen_string_literal: true`.
 - See `UPGRADING.md` for the breaking changes between major versions (notably the 1.x → 2.x move to alpha2 codes as values).
 - Dropping end-of-life Ruby or Rails versions happens in minor releases, and dropping a major version of `countries` in major releases. See [Versioning](README.md#versioning).
 - Update this file in the same PR as the change that makes it out of date.
