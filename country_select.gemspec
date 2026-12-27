@@ -29,7 +29,7 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'pry', '~> 0'
   s.add_development_dependency 'rake', '~> 13'
   s.add_development_dependency 'rspec', '~> 3'
-  s.add_development_dependency 'simplecov', '~> 0.22'
+  s.add_development_dependency 'simplecov', '~> 1.3.3' # 1.4 requires Ruby 3.4
 
   s.add_dependency 'countries', '~> 8.0'
 end
